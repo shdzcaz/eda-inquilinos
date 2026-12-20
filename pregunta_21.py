@@ -9,6 +9,9 @@ df["presupuesto_renta"] = pd.to_numeric(
     errors="coerce"
 )
 
+# Normalizar nivel_educativo (quitar espacios y unificar capitalización)
+df["nivel_educativo"] = df["nivel_educativo"].astype(str).str.strip().str.capitalize()
+
 # Renta mediana por nivel educativo
 res = df.groupby("nivel_educativo")["presupuesto_renta"].median().sort_values()
 print(res)
